@@ -1,0 +1,427 @@
+/* ── Variables — Salvation Army Colors ─────────────────── */
+:root {
+  --bg: #8B0000;
+  --surface: #6B0000;
+  --surface2: #7a0000;
+  --border: #a01010;
+  --gold: #FFD700;
+  --gold2: #FFE84D;
+  --cream: #ffffff;
+  --muted: #f0c060;
+  --text: #ffffff;
+  --red: #ff4444;
+  --green: #27ae60;
+  --blue: #1a3a6b;
+  --navy: #1a2f6b;
+  --navy2: #243a80;
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+}
+
+/* SA Flag texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(255,215,0,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(26,47,107,0.3) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Layout ────────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Sidebar ───────────────────────────────────────────── */
+.sidebar {
+  background: #1a2f6b;
+  border-right: 2px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid rgba(255,215,0,0.3);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.logo span {
+  display: block;
+  font-size: 0.7rem;
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── Scale List ────────────────────────────────────────── */
+.scale-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.scale-list::-webkit-scrollbar { width: 4px; }
+.scale-list::-webkit-scrollbar-track { background: transparent; }
+.scale-list::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 2px; }
+
+.scale-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+}
+
+.scale-btn:hover { background: rgba(255,215,0,0.1); }
+.scale-btn.active { background: rgba(255,215,0,0.18); border-right: 3px solid var(--gold); }
+
+.scale-btn-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--text);
+  flex: 1;
+}
+
+.scale-btn.active .scale-btn-name { color: var(--gold); }
+
+.scale-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  font-size: 10px;
+  color: rgba(255,215,0,0.2);
+}
+
+.star.filled { color: var(--gold); }
+
+.scale-count {
+  font-size: 10px;
+  color: var(--muted);
+  min-width: 20px;
+  text-align: right;
+}
+
+/* ── Sidebar Stats ─────────────────────────────────────── */
+.sidebar-stats {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,215,0,0.3);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-box {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: 4px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-box-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.stat-box-label {
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+/* ── Main Area ─────────────────────────────────────────── */
+.main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-header {
+  padding: 28px 36px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.scale-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--cream);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.scale-title span {
+  color: var(--gold);
+}
+
+.scale-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ── Progress Panel ────────────────────────────────────── */
+.progress-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating-label {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.rating-star {
+  font-size: 20px;
+  cursor: pointer;
+  color: rgba(255,215,0,0.25);
+  transition: color 0.15s, transform 0.1s;
+  background: none;
+  border: none;
+  padding: 2px;
+}
+
+.rating-star:hover { color: var(--gold2); transform: scale(1.2); }
+.rating-star.active { color: var(--gold); }
+
+.practice-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.practice-count span {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── Staff Section ─────────────────────────────────────── */
+.staff-container {
+  flex: 1;
+  padding: 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.staff-wrapper {
+  background: #1a2f6b;
+  border: 2px solid rgba(255,215,0,0.4);
+  border-radius: 6px;
+  padding: 24px;
+  position: relative;
+}
+
+.staff-label {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.staff-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,215,0,0.2);
+}
+
+.staff-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+/* ── Controls ──────────────────────────────────────────── */
+.controls {
+  padding: 16px 36px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255,215,0,0.2);
+  flex-wrap: wrap;
+}
+
+.btn-practice {
+  background: var(--gold);
+  color: #0e0c0a;
+  border: none;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: 0.03em;
+}
+
+.btn-practice:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-practice:active { transform: translateY(0); }
+
+.btn-reset {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-reset:hover { border-color: var(--red); color: var(--red); }
+
+.last-practiced {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+/* ── Calendar ──────────────────────────────────────────── */
+.calendar-section {
+  padding: 0 36px 24px;
+}
+
+.calendar-label {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendar-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,215,0,0.2);
+}
+
+.calendar-grid {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.cal-day {
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,215,0,0.2);
+  position: relative;
+  cursor: default;
+  transition: border-color 0.15s;
+}
+
+.cal-day.practiced {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.cal-day.today {
+  border-color: #ffffff;
+  border-width: 2px;
+}
+
+/* ── Toast ─────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--gold);
+  color: #0e0c0a;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 4px;
+  z-index: 100;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { height: auto; max-height: 40vh; }
+}

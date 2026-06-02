@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cornet Scale Trainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        Scale Trainer
+        <span>Bb Cornet · Major Scales</span>
+      </div>
+    </div>
+
+    <div class="scale-list" id="scaleList"></div>
+
+    <div class="sidebar-stats">
+      <div class="stat-box">
+        <div class="stat-box-num" id="totalSessions">0</div>
+        <div class="stat-box-label">Sessions</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num" id="masteredCount">0</div>
+        <div class="stat-box-label">Mastered</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <div class="main-header">
+      <div>
+        <div class="scale-title" id="scaleTitle">C <span>Major</span></div>
+        <div class="scale-subtitle" id="scaleDesc">Bb Instrument · No sharps or flats</div>
+      </div>
+      <div class="progress-panel">
+        <div class="rating-row">
+          <span class="rating-label">Rating</span>
+          <div class="rating-stars" id="ratingStars">
+            <button class="rating-star" onclick="setRating(1)">★</button>
+            <button class="rating-star" onclick="setRating(2)">★</button>
+            <button class="rating-star" onclick="setRating(3)">★</button>
+          </div>
+        </div>
+        <div class="practice-count">Practiced <span id="practiceCount">0</span> times</div>
+      </div>
+    </div>
+
+    <div class="staff-container">
+      <div class="staff-wrapper">
+        <div class="staff-label">Ascending Scale — with valve fingerings</div>
+        <svg class="staff-svg" id="staffSVG" viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <div class="calendar-section">
+      <div class="calendar-label">Practice History — last 30 days</div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-practice" onclick="markPracticed()">✓ Mark as Practiced</button>
+      <button class="btn-reset" onclick="resetScale()">Reset Progress</button>
+      <span class="last-practiced" id="lastPracticed"></span>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
